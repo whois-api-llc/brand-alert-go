@@ -66,9 +66,12 @@ Brand Alert API searches across all recently registered & deleted domain names a
 ```go
 
 // Make request to get a list of all domains matching the criteria.
-brandAlertResp, resp, err := client.Purchase(ctx,
-    &brandalert.SearchTerms{"google"}
+brandAlertResp, _, err := client.Purchase(ctx,
+    &brandalert.SearchTerms{"google"},
     nil)
+if err != nil {
+    log.Fatal(err)
+}
 
 for _, obj := range brandAlertResp.DomainsList {
     log.Println(obj.DomainName)
@@ -79,6 +82,9 @@ for _, obj := range brandAlertResp.DomainsList {
 domainsCount, _, err := client.Preview(ctx,
     &brandalert.SearchTerms{"google"},
     nil)
+if err != nil {
+    log.Fatal(err)
+}
 
 log.Println(domainsCount)
 
@@ -87,6 +93,9 @@ resp, err := client.RawData(ctx,
     &brandalert.SearchTerms{"google", "blog"},
     &brandalert.SearchTerms{"analytics"},
     brandalert.OptionResponseFormat("XML"))
+if err != nil {
+    log.Fatal(err)
+}
 
 log.Println(string(resp.Body))
 

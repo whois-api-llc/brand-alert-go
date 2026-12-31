@@ -177,6 +177,10 @@ func (service brandAlertServiceOp) Purchase(
 		}
 	}
 
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, respErr
+	}
+
 	return &brandAlertResp.BrandAlertResponse, resp, nil
 }
 
@@ -205,6 +209,10 @@ func (service brandAlertServiceOp) Preview(
 			Code:    brandAlertResp.Code,
 			Message: brandAlertResp.Message,
 		}
+	}
+
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return 0, resp, respErr
 	}
 
 	return brandAlertResp.DomainsCount, resp, nil
